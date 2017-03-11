@@ -1,9 +1,12 @@
 
-------------------- #pragma comment(lib, "OpenGL32.lib" ) ------------------------  
 for visual studio
 #include <gl\GL.h>
 #include <gl\GLU.h>
+#include <GL\glew.h>
 
+#pragma comment(lib, "opengl32.lib" )
+#pragma comment(lib, "glew32.lib" )
+#pragma comment(lib, "glew32s.lib" )
 
 
 ------------------------------------------------ Init ----------------------------------------
@@ -40,7 +43,14 @@ for visual studio
    wglMakeCurrent(hDC, hRC);
    ReleaseDC(hWnd, hDC);
 
-
+   GLenum res = glewInit();
+   if (res != GLEW_OK)
+   {
+	   char buf[200];
+	   sprintf_s(buf, "Error: '%s'\n", glewGetErrorString(res));
+	   OutputDebugStringA(buf);
+	   return 1;
+   }
 ------------------------------ Release ---------------------
 
     wglMakeCurrent(NULL, NULL);
