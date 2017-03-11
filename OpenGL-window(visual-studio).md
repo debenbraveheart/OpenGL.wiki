@@ -1,4 +1,5 @@
-  
+
+------------------- #pragma comment(lib, "OpenGL32.lib" ) ------------------------  
 for visual studio
 #include <gl\GL.h>
 #include <gl\GLU.h>
